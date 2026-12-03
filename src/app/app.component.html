@@ -118,6 +118,10 @@
 
   </ion-split-pane>
 
+  <app-network-banner
+    *ngIf="!esLogin">
+  </app-network-banner>
+
   <button
     *ngIf="!esLogin"
     type="button"

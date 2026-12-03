@@ -38,6 +38,12 @@ export const routes: Routes = [
         .then(m => m.SeguimientoPage)
   },
   {
+    path: 'conectividad',
+    loadComponent: () =>
+      import('./conectividad/conectividad.page')
+        .then(m => m.ConectividadPage)
+  },
+  {
     path: 'favoritos',
     loadComponent: () =>
       import('./seccion/seccion.page')

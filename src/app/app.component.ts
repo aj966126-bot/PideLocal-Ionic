@@ -30,8 +30,11 @@ import {
   personOutline,
   settingsOutline,
   logOutOutline,
-  chevronForwardOutline
+  chevronForwardOutline,
+  wifiOutline
 } from 'ionicons/icons';
+
+import { NetworkBannerComponent } from './services/network-banner.component';
 
 interface OpcionMenu {
   titulo: string;
@@ -55,7 +58,8 @@ interface OpcionMenu {
     IonContent,
     IonList,
     IonItem,
-    IonIcon
+    IonIcon,
+    NetworkBannerComponent
   ]
 })
 export class AppComponent {
@@ -80,6 +84,11 @@ export class AppComponent {
       titulo: 'Favoritos',
       ruta: '/favoritos',
       icono: 'heart-outline'
+    },
+    {
+      titulo: 'Conectividad',
+      ruta: '/conectividad',
+      icono: 'wifi-outline'
     },
     {
       titulo: 'Mi perfil',
@@ -108,7 +117,8 @@ export class AppComponent {
       personOutline,
       settingsOutline,
       logOutOutline,
-      chevronForwardOutline
+      chevronForwardOutline,
+      wifiOutline
     });
   }
 
@@ -147,9 +157,6 @@ export class AppComponent {
 
   async cerrarSesion() {
     await this.cerrarMenu();
-
-    // Acceso simulado: no existe una sesión
-    // real en esta versión académica.
     await this.router.navigateByUrl('/login');
   }
 }
